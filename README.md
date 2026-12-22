@@ -1,0 +1,10 @@
+# Joey 的 Loon 插件总仓
+
+所有自制/修复的 Loon 插件都放在这里，每个插件一个文件夹。导入时用对应文件夹的 raw 链接，更新在 Loon 里点更新即可。
+
+| 插件 | 说明 | 导入链接 |
+|---|---|---|
+| ninebot-sign | 九号出行每日自动签到（09:00） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/ninebot-sign/ninebot-sign.lpx |
+| tongcheng-clean | 同程旅行小程序广告净化 | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.lpx |
+| chengdian-clean | 橙电数能小程序广告净化 | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/chengdian-clean/chengdian-clean.lpx |
+| wps-sign | WPS 每日签到/打卡/抽奖（10:00） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/wps-sign/WPS_Loon.lpx |

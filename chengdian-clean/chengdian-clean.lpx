@@ -1,0 +1,11 @@
+#!name=橙电数能广告净化
+#!desc=清空橙电数能小程序服务器下发的广告位（首页底部插屏、全屏、充值/我的/充电列表等页面广告与营销弹窗）。需开启 MITM 并信任证书。
+#!author=Jo3y4r3aL
+#!homepage=https://github.com/Jo3y4r3a1/chengdian-loon-clean
+#!date=2026-12-21
+
+[Script]
+http-response ^https://inter\.gzcdxny\.cn/quickuser50/advert/queryByPosition script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/chengdian-clean/chengdian-clean.js, requires-body=true, tag=橙电数能广告净化, enable=true
+
+[MITM]
+hostname = inter.gzcdxny.cn

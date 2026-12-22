@@ -1,0 +1,18 @@
+#!name=同程小程序广告净化
+#!desc=去掉同程旅行小程序服务器下发的一方推销：免费升VIP弹窗、口令助力、顺风车保底、活动横幅、挽留弹窗、酒店红包弹窗、运营推广位。需开启 MITM 并信任证书。
+#!author=Jo3y4r3aL
+#!homepage=https://github.com/Jo3y4r3a1/tongcheng-loon-clean
+#!date=2026-12-21
+
+[Script]
+http-response ^https://train\.17u\.cn/trainbffapi/grabMultiAccountNew script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程弹窗净化, enable=true
+http-response ^https://wx\.17u\.cn/mihawkapi/ad/info script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程广告位净化, enable=true
+http-response ^https://train\.17u\.cn/trainbffapi/marketing/carClue/queryByTrafficOrder script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程顺风车净化, enable=true
+http-response ^https://wx\.17u\.cn/mihawkapi/bto/querybanner script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程横幅净化, enable=true
+http-response ^https://wx\.17u\.cn/wlfrontend/tcbaseconfig/detainmentPopNode script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程挽留弹窗净化, enable=true
+http-response ^https://wx\.17u\.cn/wlfrontend/module/list/getListDetailPopUpInfo script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程酒店列表红包净化, enable=true
+http-response ^https://wx\.17u\.cn/localactivityapi/hotelMarketing/listDetailPopUpInfo script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程酒店详情红包净化, enable=true
+http-response ^https://wx\.17u\.cn/wlfrontend/module/marketingapi/operationPromotion/getOperationPositionApiVoList script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.js, requires-body=true, tag=同程运营位净化, enable=true
+
+[MITM]
+hostname = train.17u.cn, wx.17u.cn
