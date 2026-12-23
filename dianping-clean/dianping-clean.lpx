@@ -13,6 +13,7 @@ request if ${url} ~= /^https?:\/\/(img|p\d)\.meituan\.net\/adunion\//i then reje
 request if ${url} ~= /^https?:\/\/r\d?\.dianping\.com\/broker-service\/metrictag/i then reject(404)
 request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/realtimesidebar/i then reject(404)
 request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/triggercoupon/i then reject(404)
+request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/visualpage\//i then reject(404)
 
 [MITM]
 hostname = img.meituan.net, p0.meituan.net, p1.meituan.net, r.dianping.com, r1.dianping.com, mapi.dianping.com
