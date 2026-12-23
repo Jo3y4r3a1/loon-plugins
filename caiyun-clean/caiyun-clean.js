@@ -7,6 +7,7 @@
 //   home 内含元旦会员特惠/广告提示/会员过期提醒/老用户优惠券 4 个弹窗，
 //   home_activity 为首页活动弹窗，personal/serves_personal 为「我的」页弹窗。
 //   全部清 popups，并从 actions 里摘掉对应 id（保留非弹窗 action）。
+// - starplucker.cyapi.cn/v3/notification/message_center -> messages[] 含优惠券到期提醒，过滤掉优惠券类消息
 (function () {
   var url = $request.url;
   var body = $response.body;
@@ -45,6 +46,13 @@
     }
   } else if (url.indexOf('/v3/operation/features') !== -1) {
     if (Array.isArray(obj.data)) obj.data = [];
+  } else if (url.indexOf('/v3/notification/message_center') !== -1) {
+    if (Array.isArray(obj.messages)) {
+      obj.messages = obj.messages.filter(function (msg) {
+        var s = ((msg && msg.title) || '') + ' ' + ((msg && msg.content) || '') + ' ' + ((msg && msg.url) || '');
+        return !/优惠券|coupon/i.test(s);
+      });
+    }
   } else if (url.indexOf('/v3/config/cypage/') !== -1 &&
              url.indexOf('/conditions/') !== -1) {
     clearPopups(obj);

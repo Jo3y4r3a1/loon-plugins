@@ -13,5 +13,7 @@ http-response ^https://starplucker\.cyapi\.cn/v3/operation/homefeatures script-p
 http-response ^https://starplucker\.cyapi\.cn/v3/operation/features script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.js, requires-body=true, tag=彩云我的页运营位净化, enable=true
 http-response ^https://starplucker\.cyapi\.cn/v3/config/cypage/[^/]+/conditions/ script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.js, requires-body=true, tag=彩云弹窗净化, enable=true
 
+http-response ^https://starplucker\.cyapi\.cn/v3/notification/message_center script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.js, requires-body=true, tag=彩云优惠券提醒净化, enable=true
+
 [MITM]
 hostname = wrapper.cyapi.cn, starplucker.cyapi.cn
