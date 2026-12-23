@@ -1,5 +1,5 @@
 #!name=大众点评广告净化
-#!desc=只拦明确无害的两类：信息流 adunion 广告图、catfront/lx0 埋点上报与 metrictag。不碰配置、icon 与业务接口（灰 icon 教训）。开屏与首页弹窗由现有合集插件处理。需开启 MITM 并信任证书。
+#!desc=只拦明确无害的：信息流 adunion 广告图、catfront/lx0 埋点上报、metrictag、右下角悬浮气泡（realtimesidebar/triggercoupon）。不碰配置、icon 与业务接口（灰 icon 教训）。开屏与首页弹窗由 fmz200 合集处理。需开启 MITM 并信任证书。
 #!author=Jo3y4r3aL
 #!homepage=https://github.com/Jo3y4r3a1/loon-plugins
 #!date=2026-12-23
@@ -11,6 +11,8 @@ DOMAIN,lx0.meituan.com,REJECT
 [Rewrite]
 request if ${url} ~= /^https?:\/\/(img|p\d)\.meituan\.net\/adunion\//i then reject_img(200)
 request if ${url} ~= /^https?:\/\/r\d?\.dianping\.com\/broker-service\/metrictag/i then reject(404)
+request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/realtimesidebar/i then reject(404)
+request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/useroperation\/activity\/triggercoupon/i then reject(404)
 
 [MITM]
-hostname = img.meituan.net, p0.meituan.net, p1.meituan.net, r.dianping.com, r1.dianping.com
+hostname = img.meituan.net, p0.meituan.net, p1.meituan.net, r.dianping.com, r1.dianping.com, mapi.dianping.com
