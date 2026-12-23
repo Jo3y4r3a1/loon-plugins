@@ -43,12 +43,16 @@ if (typeof $request !== "undefined" && $request && $request.headers) {
         h[k] = $request.headers[k];
       }
       const store = load();
-      const before = JSON.stringify(store[kind] || null);
+      const oldCap = store.sign || store.status || {};
+      const oldToken = pick(oldCap.headers, ["authorization", "access-token", "access_token", "x-access-token", "token"]);
       store[kind] = { headers: h, body: $request.body, url: url, at: Date.now() };
       $persistentStore.write(JSON.stringify(store), KEY);
-      if (before !== JSON.stringify(store[kind])) {
-        notify("九号出行签到", (kind === "sign" ? "签到请求" : "状态请求") + "已保存 ✅",
-          store.sign && store.status ? "两套请求齐了，明早 08:05 自动签到。" : "还差" + (store.sign ? "状态" : "签到") + "请求，打开签到页一次即可补齐。");
+      // 只在首次抓到令牌时通知一次; 之后打开 App 刷新令牌静默保存,
+      // 避免每次进 App 都弹「已保存」。签到成功/失败的通知在定时任务里发。
+      if (!oldToken) {
+        notify("九号出行签到", "令牌已保存 ✅", "之后每天 09:00 自动签到，成功或出问题才会通知。");
+      } else {
+        console.log("ninebot capture refreshed silently (" + kind + ")");
       }
     }
   }
