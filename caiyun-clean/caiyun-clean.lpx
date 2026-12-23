@@ -1,0 +1,16 @@
+#!name=彩云天气广告净化
+#!desc=去掉彩云天气服务器下发的运营活动：顶部活动banner、首页促销运营位（元旦特惠等）、首页活动弹窗。不拦天气数据接口，不影响数据刷新。需开启 MITM 并信任证书。
+#!author=Jo3y4r3aL
+#!homepage=https://github.com/Jo3y4r3a1/loon-plugins
+#!date=2026-12-23
+
+[Rule]
+DOMAIN,ad.cyapi.cn,REJECT
+
+[Script]
+http-response ^https://wrapper\.cyapi\.cn/v1/activity script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.js, requires-body=true, tag=彩云活动banner净化, enable=true
+http-response ^https://starplucker\.cyapi\.cn/v3/operation/homefeatures script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.js, requires-body=true, tag=彩云首页运营位净化, enable=true
+http-response ^https://starplucker\.cyapi\.cn/v3/config/cypage/home_activity/conditions/ script-path=https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.js, requires-body=true, tag=彩云首页弹窗净化, enable=true
+
+[MITM]
+hostname = wrapper.cyapi.cn, starplucker.cyapi.cn

@@ -8,3 +8,4 @@
 | tongcheng-clean | 同程旅行小程序广告净化 | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/tongcheng-clean/tongcheng-clean.lpx |
 | chengdian-clean | 橙电数能小程序广告净化 | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/chengdian-clean/chengdian-clean.lpx |
 | wps-sign | WPS 每日签到/打卡/抽奖（10:00） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/wps-sign/WPS_Loon.lpx |
+| caiyun-clean | 彩云天气广告净化（活动banner/首页促销位/弹窗，不拦天气数据） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.lpx |
