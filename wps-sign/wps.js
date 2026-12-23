@@ -829,7 +829,7 @@ function canonicalJSON(obj) {
 
 // ============ HTTP(携带 wps_sid;签到带 token 头)============
 
-function httpReq(method, url, { body, token } = {}) {
+async function httpReq(method, url, { body, token } = {}) {
     const sid = curSid;
     const headers = {
         "User-Agent": UA,
@@ -839,14 +839,27 @@ function httpReq(method, url, { body, token } = {}) {
     };
     if (body) headers["Content-Type"] = "application/json";
     if (token) headers["token"] = token;
-    return new Promise((resolve, reject) => {
-        const req = { url, headers, body };
-        const cb = (err, resp, data) => {
-            if (err) return reject(err);
-            resolve({ status: (resp && (resp.status || resp.statusCode)) || 0, body: data || "" });
-        };
-        method === "POST" ? $.post(req, cb) : $.get(req, cb);
-    });
+    // 10 点整点 personal-act 服务器拥挤,page_info/component_action 经常超过 Loon 默认超时被掐断
+    // (2026-12-23 实测 5-11 秒才回,4 个福利中心任务全报异常)。失败重试 2 次,间隔递增;
+    // POST 重试若服务端已受理会回 Duplicate,classify 会归为已完成,不会重复领取。
+    let lastErr;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt > 0) await sleep(attempt * 3000);
+        try {
+            return await new Promise((resolve, reject) => {
+                const req = { url, headers, body };
+                const cb = (err, resp, data) => {
+                    if (err) return reject(err);
+                    resolve({ status: (resp && (resp.status || resp.statusCode)) || 0, body: data || "" });
+                };
+                method === "POST" ? $.post(req, cb) : $.get(req, cb);
+            });
+        } catch (e) {
+            lastErr = e;
+            $.log(`[WARN] 请求失败(第 ${attempt + 1} 次): ${url.split("?")[0]} ${e}`);
+        }
+    }
+    throw lastErr;
 }
 
 function safeJson(s) {
