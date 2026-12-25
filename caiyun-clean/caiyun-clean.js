@@ -1,7 +1,7 @@
 // 彩云天气广告净化：只清运营活动/促销位与弹窗，不动天气数据接口。
 // 2026-12-23 抓包确认：
 // - wrapper.cyapi.cn/v1/activity -> activities[] 顶部活动 banner
-// - starplucker.cyapi.cn/v3/operation/homefeatures -> data[] 首页运营位（元旦特惠等）
+// - starplucker.cyapi.cn/v3/operation/homefeatures -> data[] 首页四图标，2026-12-25 Joey 要求全藏，清成空数组
 // - starplucker.cyapi.cn/v3/operation/features -> data[] 「我的」页工具箱 16 项，Joey 要求全藏，清成空数组
 // - starplucker.cyapi.cn/v3/config/cypage/<page>/conditions/local -> 各页面弹窗配置：
 //   home 内含元旦会员特惠/广告提示/会员过期提醒/老用户优惠券 4 个弹窗，
@@ -41,9 +41,7 @@
   if (url.indexOf('/v1/activity') !== -1) {
     if (Array.isArray(obj.activities)) obj.activities = [];
   } else if (url.indexOf('/v3/operation/homefeatures') !== -1) {
-    if (Array.isArray(obj.data)) {
-      obj.data = obj.data.filter(function (it) { return !isPromo(it); });
-    }
+    if (Array.isArray(obj.data)) obj.data = [];
   } else if (url.indexOf('/v3/operation/features') !== -1) {
     if (Array.isArray(obj.data)) obj.data = [];
   } else if (url.indexOf('/v3/notification/message_center') !== -1) {
