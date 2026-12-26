@@ -10,3 +10,4 @@
 | wps-sign | WPS 每日签到/打卡/抽奖（10:00） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/wps-sign/WPS_Loon.lpx |
 | caiyun-clean | 彩云天气广告净化（活动banner/首页促销位/弹窗，不拦天气数据） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/caiyun-clean/caiyun-clean.lpx |
 | dianping-clean | 大众点评广告净化（adunion 广告图 + 埋点上报，不碰配置/icon） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/dianping-clean/dianping-clean.lpx |
+| pupu-clean | 朴朴超市广告净化（开屏/弹窗/横幅广告位、「我的」页会员卡/实惠卡、底部领券气泡，不动购物车/订单/资产） | https://raw.githubusercontent.com/Jo3y4r3a1/loon-plugins/main/pupu-clean/pupu-clean.lpx |
