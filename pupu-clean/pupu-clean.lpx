@@ -4,6 +4,11 @@
 #!homepage=https://github.com/Jo3y4r3a1/loon-plugins
 #!date=2026-12-26
 
+[Rule]
+# 朴朴接口走 QUIC/HTTP3 时 MITM 解不了、Rewrite/Script 不命中（抓包强制 TCP 才生效）；
+# 拒绝 pupuapi 的 QUIC 逼其回落 TCP，广告规则才能在非抓包时生效。
+AND,((DOMAIN-SUFFIX,pupuapi.com),(PROTOCOL,QUIC)),REJECT
+
 [Rewrite]
 request if ${url} ~= /^https?:\/\/j1\.pupuapi\.com\/client\/member_card\/premium\/user_center\/v3/i then reject(404)
 request if ${url} ~= /^https?:\/\/j1\.pupuapi\.com\/client\/member_card\/index\/my/i then reject(404)

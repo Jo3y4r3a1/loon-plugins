@@ -16,7 +16,7 @@
   var obj;
   try { obj = JSON.parse(body); } catch (e) { $done({}); return; }
 
-  var KEEP_CODES = { '560': true, '2400': true }; // 功能图标行/客服入口，保留
+  var KEEP_CODES = { '121': true, '550': true, '560': true, '2400': true }; // 121=首页分类图标行、550=发票入口、560=功能图标行、2400=客服入口，保留；140=底部直播 tab，清掉后回退菜谱
 
   function clearPositions(box) {
     if (!box || typeof box !== 'object') return;
